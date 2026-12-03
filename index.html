@@ -120,6 +120,18 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 .ylist .ya{font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:var(--green);white-space:nowrap;}
 .ylist .empty{font-size:13px;color:var(--muted);padding:10px 0;}
 .ylist .more{width:100%;margin-top:6px;padding:10px;border:none;border-radius:10px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;}
+.story .cause{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px;}
+.story .cause h3{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:18px;color:var(--green);}
+.story .cause .badge{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--green);border:1px dashed var(--green);border-radius:99px;padding:6px 14px;}
+.story .cphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.story .cphotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--mint);}
+.story .bros{display:flex;flex-direction:column;gap:10px;}
+.story .bro{background:var(--mint);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;}
+.story .bro img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:6px;}
+.story .bro small{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--green);}
+.story .bro b{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:20px;color:var(--ink);}
+.story .bro span{font-size:13.5px;line-height:1.7;color:var(--muted);}
+.igbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--forest);color:var(--bg);font-size:14.5px;font-weight:600;text-decoration:none;}
 .spacer{flex-grow:1;}
 .foot{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:18px;}
 .err{text-align:center;font-size:12.5px;color:var(--muted);min-height:16px;}
@@ -133,6 +145,7 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24">
@@ -201,7 +214,23 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
       <img src="jj-story-photo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
     </div>
     <div class="years"><figure><button type="button" data-i="0" data-y="2018"><img src="jj-year-2018.jpg" alt="2018" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2018</div></button></figure><figure><button type="button" data-i="1" data-y="2019"><img src="jj-year-2019.jpg" alt="2019" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2019</div></button></figure><figure><button type="button" data-i="2" data-y="2020"><img src="jj-year-2020.jpg" alt="2020" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2020</div></button></figure><figure><button type="button" data-i="3" data-y="2021"><img src="jj-year-2021.jpg" alt="2021" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2021</div></button></figure><figure><button type="button" data-i="4" data-y="2022"><img src="jj-year-2022.jpg" alt="2022" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2022</div></button></figure><figure><button type="button" data-i="5" data-y="2023"><img src="jj-year-2023.jpg" alt="2023" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2023</div></button></figure><figure><button type="button" data-i="6" data-y="2024"><img src="jj-year-2024.jpg" alt="2024" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2024</div></button></figure><figure><button type="button" data-i="7" data-y="2025"><img src="jj-year-2025.jpg" alt="2025" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2025</div></button></figure><figure><button type="button" data-i="8" data-y="2026"><img src="jj-year-2026.jpg" alt="2026" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2026</div></button></figure></div>
+    <div class="cause">
+      <h3 id="causeH"></h3>
+      <p id="causeP"></p>
+      <div class="badge" id="causeB"></div>
+      <div class="cphotos">
+        <img src="jj-cause-1.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img src="jj-cause-2.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+        <img src="jj-cause-3.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="bros">
+      <div class="bro"><img src="jiwan_avatar_test.jpg" alt="" onerror="this.style.display='none'"><small id="role1"></small><b id="name1"></b><span id="desc1"></span></div>
+      <div class="bro"><img src="jiseok_avatar_test.jpg" alt="" onerror="this.style.display='none'"><small id="role2"></small><b id="name2"></b><span id="desc2"></span></div>
+    </div>
   </div>
+
+  <a class="igbtn" id="igBtn" href="https://www.instagram.com/waniwanigolf/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><span id="igLbl"></span></a>
 
   <div class="err" id="err" role="status"></div>
   <div class="spacer"></div>
@@ -327,6 +356,12 @@ function applyLang(){
   $('storyLbl').textContent = storyOpen ? t.close : t.open;
   $('err').textContent = state.failed ? t.err : '';
   if (state.loaded) renderYearList();
+  var m = MORE[lang] || MORE.en;
+  $('causeH').textContent = m.ch; $('causeP').textContent = m.cp; $('causeB').textContent = m.cb;
+  $('role1').textContent = m.r1; $('role2').textContent = m.r2;
+  $('name1').textContent = m.n1; $('name2').textContent = m.n2;
+  $('desc1').textContent = m.d1; $('desc2').textContent = m.d2;
+  $('igLbl').textContent = m.ig;
   $('langMenu').innerHTML = ORDER.map(function(k){
     return '<button type="button" data-lang="' + k + '"' + (k === lang ? ' class="on"' : '') + '>' +
       '<span>' + esc(COPY[k].name) + '</span>' +
@@ -351,6 +386,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMen
 
 
 var RULES = {"en": {"h": "One birdie, one gift", "c": [["Birdie", "When I finish a hole one stroke under par, I share that moment of joy through a donation.", "$10"], ["Eagle & up", "For rarer moments, I put in a little more heart — donating more than a birdie.", "$20"], ["Hole-in-one", "A moment that might happen only a few times in a lifetime. A hole-in-one comes with an especially big donation.", "$100"], ["1st place", "When I finish first in a tournament, my parents join in with a $50 donation too.", "+$50"]]}, "ko": {"h": "버디 하나, 마음 하나", "c": [["버디", "한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.", "$10"], ["이글 이상", "더 특별한 순간에는, 더 큰 마음을 담습니다. 버디보다 많은 금액을 기부해요.", "$20"], ["홀인원", "평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.", "$100"], ["우승", "대회에서 1등을 하면, 부모님도 함께 $50을 기부해요.", "+$50"]]}, "ja": {"h": "バーディー一つ、気持ち一つ", "c": [["バーディー", "1ホールでパーより1打少なく回ったら、その喜びを寄付で分かち合います。", "$10"], ["イーグル以上", "より特別な瞬間には、より大きな気持ちを込めて、バーディーより多く寄付します。", "$20"], ["ホールインワン", "一生に数回あるかどうかの瞬間だから。ホールインワンをしたら、特別に大きな寄付を約束します。", "$100"], ["優勝", "大会で1位になったら、両親も一緒に$50を寄付してくれます。", "+$50"]]}, "zh": {"h": "一个小鸟球，一份心意", "c": [["小鸟球", "在一个洞打出比标准杆少一杆的成绩时，我会用捐赠来分享那一刻的喜悦。", "$10"], ["老鹰球以上", "在更特别的时刻，我会投入更多心意——捐出比小鸟球更多的金额。", "$20"], ["一杆进洞", "这是一生难得几次的时刻。打出一杆进洞时，我会承诺一份格外大的捐赠。", "$100"], ["第一名", "在比赛中获得第一名时，父母也会一起捐赠 $50。", "+$50"]]}, "th": {"h": "เบอร์ดี้หนึ่งครั้ง น้ำใจหนึ่งดวง", "c": [["เบอร์ดี้", "เมื่อทำสกอร์ต่ำกว่าพาร์หนึ่งสโตรกในหนึ่งหลุม ผมจะแบ่งปันความสุขนั้นด้วยการบริจาค", "$10"], ["อีเกิลขึ้นไป", "ในช่วงเวลาที่พิเศษกว่านั้น ผมจะใส่ใจมากขึ้น และบริจาคมากกว่าเบอร์ดี้", "$20"], ["โฮลอินวัน", "เป็นช่วงเวลาที่อาจเกิดขึ้นไม่กี่ครั้งในชีวิต ถ้าทำโฮลอินวันได้ ผมสัญญาว่าจะบริจาคเป็นพิเศษ", "$100"], ["ชนะเลิศ", "เมื่อได้อันดับ 1 ในการแข่งขัน พ่อแม่จะร่วมบริจาค $50 ด้วย", "+$50"]]}, "es": {"h": "Un birdie, un gesto", "c": [["Birdie", "Cuando termino un hoyo un golpe bajo par, comparto esa alegría con una donación.", "$10"], ["Eagle o mejor", "En momentos más especiales pongo un poco más de corazón: dono más que por un birdie.", "$20"], ["Hoyo en uno", "Es un momento que quizá ocurra pocas veces en la vida. Un hoyo en uno trae una donación especialmente grande.", "$100"], ["Victoria", "Cuando quedo primero en un torneo, mis padres también donan $50.", "+$50"]]}};
+var MORE = {"en": {"ch": "Choosing where it goes, together", "cp": "I propose candidates, then make the final decision after talking it over with my parents and mentors.\nI'll introduce it here as soon as it's decided.", "cb": "Recipient announcement coming soon", "r1": "Player", "r2": "Storyteller", "n1": "Jiwan", "n2": "Jiseok", "d1": "Getting to high school made him start seeing golf from a few different angles. He's trying to play golf that thinks about meaning before score.", "d2": "Records his brother's rounds and helps spread the word about this project. Through content and outreach, he carries his brother's birdies further.", "ig": "Follow on Instagram"}, "ko": {"ch": "기부처는 함께 정해요", "cp": "제가 후보를 제안하고, 부모님과 주변 멘토들과 상의한 뒤 최종 결정해요.\n정해지는 대로 이곳에서 소개할게요.", "cb": "기부처 공개 예정", "r1": "플레이어", "r2": "스토리텔러", "n1": "지완", "n2": "지석", "d1": "고등학교에 올라가면서 골프에 대해 여러 시각으로 생각해보게 됐어요. 스코어보다 스코어가 만드는 의미를 먼저 생각하는 골프를 하려고 합니다.", "d2": "형의 라운드를 기록하고, 이 프로젝트를 사람들에게 알리는 일을 맡고 있어요. 콘텐츠와 홍보로 형의 버디를 더 멀리 전합니다.", "ig": "인스타그램 팔로우"}, "ja": {"ch": "どこに寄付するかは、みんなで決めます", "cp": "私が候補を提案し、両親や周りのメンターと相談して最終決定します。\n決まり次第、ここで紹介します。", "cb": "寄付先は近日公開", "r1": "プレーヤー", "r2": "ストーリーテラー", "n1": "ジワン", "n2": "ジソク", "d1": "高校生になって、ゴルフをいろいろな角度から考えるようになりました。スコアより、スコアが生み出す意味を先に考えるゴルフをしようとしています。", "d2": "兄のラウンドを記録し、このプロジェクトを多くの人に伝える役割を担っています。コンテンツと発信で、兄のバーディーをもっと遠くへ届けます。", "ig": "Instagramをフォロー"}, "zh": {"ch": "一起决定捐赠去向", "cp": "由我提出候选名单，再和父母及身边的导师商量后做最终决定。\n一旦确定，我会在这里介绍。", "cb": "捐赠对象即将公布", "r1": "球员", "r2": "讲述者", "n1": "Jiwan", "n2": "Jiseok", "d1": "升入高中后，他开始从不同角度重新思考高尔夫这件事。比起成绩，他更想先思考成绩背后的意义。", "d2": "负责记录哥哥的比赛，并向大家介绍这个项目。通过内容和传播，把哥哥的小鸟球传得更远。", "ig": "关注 Instagram"}, "th": {"ch": "เลือกผู้รับบริจาคไปด้วยกัน", "cp": "ผมเสนอตัวเลือก แล้วปรึกษาพ่อแม่และที่ปรึกษาก่อนตัดสินใจขั้นสุดท้าย\nเมื่อตัดสินใจแล้วจะแนะนำที่นี่", "cb": "เร็วๆ นี้จะประกาศผู้รับบริจาค", "r1": "ผู้เล่น", "r2": "ผู้เล่าเรื่อง", "n1": "จีวาน", "n2": "จีซอก", "d1": "พอขึ้นมัธยมปลาย เริ่มมองกอล์ฟจากหลายมุม และอยากเล่นกอล์ฟที่คิดถึงความหมายของสกอร์ก่อนตัวเลขสกอร์", "d2": "บันทึกรอบการแข่งของพี่ชายและช่วยเล่าเรื่องโครงการนี้ให้คนรู้จัก ใช้คอนเทนต์และการประชาสัมพันธ์ส่งเบอร์ดี้ของพี่ให้ไปได้ไกลขึ้น", "ig": "ติดตามบน Instagram"}, "es": {"ch": "Elegimos juntos adónde va", "cp": "Yo propongo candidatos y decido al final tras hablarlo con mis padres y mentores.\nLo presentaré aquí en cuanto esté decidido.", "cb": "Próximamente anunciaremos el destino", "r1": "Jugador", "r2": "Narrador", "n1": "Jiwan", "n2": "Jiseok", "d1": "Al llegar a la preparatoria empezó a ver el golf desde varios ángulos. Quiere jugar un golf que piense primero en el significado del resultado y después en la puntuación.", "d2": "Registra las rondas de su hermano y ayuda a dar a conocer este proyecto. Con contenido y difusión, lleva los birdies de su hermano más lejos.", "ig": "Seguir en Instagram"}};
 /* ---------- 연도별 사진 설명 ---------- */
 var YDESC = {"en": ["Planting trees", "Making meals for people experiencing homelessness", "Tidying a garden with my brother Jiseok", "Cleaning up a riverside", "Receiving the President’s Volunteer Service Award", "Planting trees with my brother Jiseok", "Volunteering with the Alzheimer’s Association", "Cleaning up a park", "A volunteer awards ceremony"], "ko": ["나무 심기", "홈리스 분들을 위한 급식 봉사", "동생 지석이와 정원 정리", "강가 정화 활동", "대통령 봉사상 수상", "동생 지석이와 나무 심기", "알츠하이머 협회 봉사", "공원 청소", "봉사 시상식"], "ja": ["植樹", "ホームレスの方々のための食事づくり", "弟のジソクと庭の手入れ", "川辺の清掃活動", "大統領ボランティア賞を受賞", "弟のジソクと植樹", "アルツハイマー協会でのボランティア", "公園の清掃", "ボランティア表彰式"], "zh": ["植树", "为无家可归的人准备餐食", "和弟弟 Jiseok 一起整理花园", "河边清洁活动", "获得总统志愿服务奖", "和弟弟 Jiseok 一起植树", "阿尔茨海默病协会志愿服务", "公园清洁", "志愿服务颁奖典礼"], "th": ["ปลูกต้นไม้", "ทำอาหารให้ผู้ไร้บ้าน", "จัดสวนกับจีซอกน้องชาย", "ทำความสะอาดริมแม่น้ำ", "ได้รับรางวัลอาสาสมัครจากประธานาธิบดี", "ปลูกต้นไม้กับจีซอกน้องชาย", "อาสาสมัครกับสมาคมอัลไซเมอร์", "ทำความสะอาดสวนสาธารณะ", "พิธีมอบรางวัลอาสาสมัคร"], "es": ["Plantando árboles", "Preparando comidas para personas sin hogar", "Arreglando un jardín con mi hermano Jiseok", "Limpiando la orilla de un río", "Recibiendo el Premio Presidencial al Servicio Voluntario", "Plantando árboles con mi hermano Jiseok", "Voluntariado con la Asociación de Alzheimer", "Limpiando un parque", "Una ceremonia de premios al voluntariado"]};
 var YCLOSE = {"en": "Close", "ko": "닫기", "ja": "閉じる", "zh": "关闭", "th": "ปิด", "es": "Cerrar"};
