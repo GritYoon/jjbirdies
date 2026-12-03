@@ -35,6 +35,10 @@ h1,h2,h3{font-family:'Noto Serif KR',serif;}
 }
 .mono{font-family:'Space Mono',monospace;}
 a{color:inherit;}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none;}
+.trophy-row .ic{width:20px;height:20px;color:var(--gold);margin:2px;}
+.btn .ic{margin-right:8px;}
+.trophy-cap .ic{margin-right:6px;color:var(--gold);}
 .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
 section{position:relative;}
 
@@ -267,6 +271,11 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+</defs></svg>
 
 <div class="langbar-fixed">
   <button data-lang="ko" onclick="setLang('ko')">한국어</button>
@@ -419,7 +428,7 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
     <div class="eyebrow">Season Tracker</div>
     <div class="trophy-row" id="trophyRow"></div>
     <p class="trophy-cap" id="trophyCap" style="margin-bottom:6px;">통산 15승</p>
-    <p class="trophy-cap" id="trophySubCap">💛 JJ Birdies는 2026년부터 시작됩니다</p>
+    <p class="trophy-cap" id="trophySubCap"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>JJ Birdies는 2026년부터 시작됩니다</p>
     <h2 id="trackerH2">지금까지의 기록</h2>
     <p class="note reveal" id="trackerNote">버디 하나하나가 쌓여서, 실시간으로 기록되고 있어요.</p>
 
@@ -435,7 +444,7 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
       </div>
     </div>
 
-    <a href="jj-tracker.html" class="btn primary" id="trackerLink">실시간 기록 전체 보기 →</a>
+    <a href="./" class="btn primary" id="trackerLink">실시간 기록 전체 보기 →</a>
   </div>
 </section>
 
@@ -485,7 +494,7 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
       <h2 id="joinH2">같이 응원해주세요</h2>
       <p id="joinP">인스타그램을 팔로우하면 제 라운드와 기부 소식을 가장 먼저 볼 수 있어요.</p>
       <div class="cta-row">
-        <a class="btn primary" href="https://www.instagram.com/waniwanigolf/" target="_blank" rel="noopener" id="igLink">📷 인스타그램 팔로우</a>
+        <a class="btn primary" href="https://www.instagram.com/waniwanigolf/" target="_blank" rel="noopener" id="igLink"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>인스타그램 팔로우</a>
       </div>
       <div class="hashtags">#JJBirdies &nbsp;#FlyBirdie</div>
     </div>
@@ -503,9 +512,13 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
    - 버디/이글 기부 금액 정해지면: .rule-card .amt 의 텍스트 (LANG의 ruleBirdieAmt 등도 같이 수정)
    - 기부처 정해지면: causeH2/causeP/causeBadge 문구 교체
    - 인스타 링크: #igLink 의 href 교체 (실제 계정 주소로 이미 연결됨)
-   - 실시간 기록(버디 수, 기부액)은 이 페이지가 아니라 jj-tracker.html에서 보여줍니다
+   - 숫자는 지완이 입력 페이지(jj-admin.html)에 넣은 기록에서 자동으로 계산돼요
    ============================================================ */
 
+var ICON_CAM = '<svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>';
+var CAM = ICON_CAM;
+var HEART = '<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>';
+var TROPHY = '<svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>';
 var LANG = {
   ko: {
     heroPara: '제가 버디를 잡을 때마다,<br>제 용돈에서 스스로 기부합니다.<br>성적을 위한 골프가 아니라, 나눔을 위한 골프.<br>JJ Birdies는 그렇게 시작됐어요.',
@@ -535,7 +548,7 @@ var LANG = {
     jiseokDesc: '형의 라운드를 기록하고, 이 프로젝트를 사람들에게 알리는 일을 맡고 있어요. 콘텐츠와 홍보로 형의 버디를 더 멀리 전합니다.',
     joinH2: '같이 응원해주세요',
     joinP: '인스타그램을 팔로우하면 제 라운드와 기부 소식을 가장 먼저 볼 수 있어요.',
-    igLink: '📷 인스타그램 팔로우',
+    igLink: CAM + '인스타그램 팔로우',
     altHero: '지완이, AJGA 주니어 골프 대회에서', altGolfStart: '지완이가 골프를 처음 시작했을 때',
     altStory: '지완이의 봉사활동 기록', altJiwan: '지완', altJiseok: '지석',
     heroCap1: '첫 AJGA 대회에 출전했을 때 (2026)',
@@ -570,7 +583,7 @@ var LANG = {
     jiseokDesc: "Records his brother's rounds and helps spread the word about this project. Through content and outreach, he carries his brother's birdies further.",
     joinH2: 'Cheer us on',
     joinP: "Follow on Instagram to be the first to see my rounds and donation updates.",
-    igLink: '📷 Follow on Instagram',
+    igLink: CAM + 'Follow on Instagram',
     altHero: 'Jiwan at an AJGA junior golf tournament', altGolfStart: 'When Jiwan first started golf',
     altStory: "Jiwan's volunteer record", altJiwan: 'Jiwan', altJiseok: 'Jiseok',
     heroCap1: 'Competing in his first AJGA tournament (2026)',
@@ -605,7 +618,7 @@ var LANG = {
     jiseokDesc: '负责记录哥哥的比赛，并向大家介绍这个项目。通过内容和传播，把哥哥的小鸟球传得更远。',
     joinH2: '一起为我们加油',
     joinP: '关注 Instagram，第一时间看到我的比赛和捐赠动态。',
-    igLink: '📷 关注 Instagram',
+    igLink: CAM + '关注 Instagram',
     altHero: 'Jiwan 在 AJGA 青少年高尔夫锦标赛现场', altGolfStart: 'Jiwan 刚开始打高尔夫的时候',
     altStory: 'Jiwan 的志愿服务记录', altJiwan: 'Jiwan', altJiseok: 'Jiseok',
     heroCap1: '第一次参加 AJGA 比赛（2026年）',
@@ -626,18 +639,18 @@ var TROPHY_CAP = {
   zh: function(n){ return '至今为止的胜场：' + n; }
 };
 var TROPHY_SUBCAP = {
-  ko: '💛 JJ Birdies는 2026년부터 시작됩니다',
-  en: '💛 JJ Birdies begins in 2026',
-  zh: '💛 JJ Birdies 从 2026 年开始'
+  ko: HEART + 'JJ Birdies는 2026년부터 시작됩니다',
+  en: HEART + 'JJ Birdies begins in 2026',
+  zh: HEART + 'JJ Birdies 从 2026 年开始'
 };
 var liveWinCount = 0;
 
 function renderTrophyCap(){
   var total = PRIOR_WINS + liveWinCount;
   var lang = localStorage.getItem('jjp_lang') || 'en';
-  document.getElementById('trophyRow').textContent = '🏆'.repeat(total);
+  document.getElementById('trophyRow').innerHTML = TROPHY.repeat(total);
   document.getElementById('trophyCap').textContent = TROPHY_CAP[lang](total);
-  document.getElementById('trophySubCap').textContent = TROPHY_SUBCAP[lang];
+  document.getElementById('trophySubCap').innerHTML = TROPHY_SUBCAP[lang];
 }
 
 function setLang(lang){
@@ -667,27 +680,29 @@ setLang(initialLang);
 
 async function loadTrackerPreview(){
   try{
-    var r1 = await fetch(DB + '/rounds.json').then(function(r){ return r.json(); });
-    var r2 = await fetch(DB + '/gifts.json').then(function(r){ return r.json(); });
+    var a = await fetch(DB + '/rounds.json'); if(!a.ok) throw new Error('rounds');
+    var b = await fetch(DB + '/extras.json'); if(!b.ok) throw new Error('extras');
+    var r1 = await a.json(), r2 = await b.json();
     var rounds = r1 ? Object.values(r1) : [];
-    var gifts = r2 ? Object.values(r2) : [];
+    var extras = r2 ? Object.values(r2) : [];
+    var all = rounds.concat(extras);
 
     liveWinCount = rounds.filter(function(r){ return r.win; }).length;
     renderTrophyCap();
 
     var thisYear = String(new Date().getFullYear());
-    var potTotal = rounds.filter(function(r){ return r.date && r.date.slice(0,4) === thisYear; })
-                          .reduce(function(s,r){ return s + r.amount; }, 0);
-    var lifetimeTotal = gifts.reduce(function(s,g){ return s + g.amount; }, 0);
+    var byYear = {}, lifetimeTotal = 0;
+    all.forEach(function(x){
+      var amt = Number(x.amount) || 0;
+      var y = x.date ? String(x.date).slice(0,4) : '?';
+      byYear[y] = (byYear[y] || 0) + amt;
+      lifetimeTotal += amt;
+    });
+    var potTotal = byYear[thisYear] || 0;
 
     document.getElementById('statPot').textContent = '$' + Math.round(potTotal).toLocaleString();
     document.getElementById('statLifetime').textContent = '$' + Math.round(lifetimeTotal).toLocaleString();
 
-    var byYear = {};
-    gifts.forEach(function(g){
-      var y = g.date ? g.date.slice(0,4) : '?';
-      byYear[y] = (byYear[y] || 0) + g.amount;
-    });
     var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
     var breakdownEl = document.getElementById('yearBreakdown');
     breakdownEl.innerHTML = years.length
@@ -698,6 +713,8 @@ async function loadTrackerPreview(){
   }catch(e){ console.error(e); }
 }
 loadTrackerPreview();
+setInterval(function(){ if(!document.hidden) loadTrackerPreview(); }, 30000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) loadTrackerPreview(); });
 
 document.getElementById('statLifetimeBox').addEventListener('click', function(){
   var el = document.getElementById('yearBreakdown');
