@@ -143,7 +143,7 @@ section{position:relative;}
 .rules{padding:110px 0;background:var(--bg-2);color:var(--ink);}
 .rules .section-head{text-align:center;max-width:600px;margin:0 auto 56px;}
 .rules h2{font-size:clamp(26px,4vw,34px);margin-top:10px;color:var(--navy);}
-.rule-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.rule-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
 @media (max-width:900px){.rule-cards{grid-template-columns:1fr 1fr;}}
 @media (max-width:520px){.rule-cards{grid-template-columns:1fr;}}
 .rule-card{
@@ -408,7 +408,7 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
         <div class="par">HOLE · BIRDIE</div>
         <h3 id="ruleBirdieTitle">버디</h3>
         <p id="ruleBirdieDesc">한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.</p>
-        <div class="amt" id="ruleBirdieAmt">$10</div>
+        <div class="amt" id="ruleBirdieAmt">$5</div>
       </div>
       <div class="rule-card eagle">
         <div class="par">HOLE · EAGLE+</div>
@@ -421,12 +421,6 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
         <h3 id="ruleAceTitle">홀인원</h3>
         <p id="ruleAceDesc">평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.</p>
         <div class="amt" id="ruleAceAmt">$100</div>
-      </div>
-      <div class="rule-card win">
-        <div class="par">TOURNAMENT · 1ST</div>
-        <h3 id="ruleWinTitle">우승</h3>
-        <p id="ruleWinDesc">대회에서 1등을 하면, 부모님도 함께 $50을 기부해요.</p>
-        <div class="amt" id="ruleWinAmt">$50 기부</div>
       </div>
     </div>
   </div>
@@ -549,10 +543,9 @@ var LANG = {
     photoCap2: '초등학교 입학 전부터 이어온 봉사의 기록들',
     yearTimelineT: '연도별 기록',
     rulesH2: '버디 하나, 마음 하나',
-    ruleBirdieTitle: '버디', ruleBirdieDesc: '한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.', ruleBirdieAmt: '$10',
+    ruleBirdieTitle: '버디', ruleBirdieDesc: '한 홀에서 파보다 한 타 적게 치면, 그 순간의 기쁨을 기부로 나눕니다.', ruleBirdieAmt: '$5',
     ruleEagleTitle: '이글 이상', ruleEagleDesc: '더 특별한 순간에는, 더 큰 마음을 담습니다. 버디보다 많은 금액을 기부해요.', ruleEagleAmt: '$20',
     ruleAceTitle: '홀인원', ruleAceDesc: '평생 몇 번 없을 순간이니까요. 홀인원을 하면 특별히 큰 기부를 약속합니다.', ruleAceAmt: '$100',
-    ruleWinTitle: '우승', ruleWinDesc: '대회에서 1등을 하면, 부모님도 함께 $50을 기부해요.', ruleWinAmt: '$50 기부',
     trackerH2: '지금까지의 기록',
     trackerNote: '버디 하나하나가 쌓여서, 실시간으로 기록되고 있어요.',
     statPotLbl: '{year}년 기부 적립금', statLifetimeLbl: '총 누적 기부액',
@@ -584,10 +577,9 @@ var LANG = {
     photoCap2: 'A record of service that began before elementary school',
     yearTimelineT: 'Year by year',
     rulesH2: 'One birdie, one gift',
-    ruleBirdieTitle: 'Birdie', ruleBirdieDesc: 'When I finish a hole one stroke under par, I share that moment of joy through a donation.', ruleBirdieAmt: '$10',
+    ruleBirdieTitle: 'Birdie', ruleBirdieDesc: 'When I finish a hole one stroke under par, I share that moment of joy through a donation.', ruleBirdieAmt: '$5',
     ruleEagleTitle: 'Eagle & up', ruleEagleDesc: 'For rarer moments, I put in a little more heart — donating more than a birdie.', ruleEagleAmt: '$20',
     ruleAceTitle: 'Hole-in-one', ruleAceDesc: 'A moment that might happen only a few times in a lifetime. A hole-in-one comes with an especially big donation.', ruleAceAmt: '$100',
-    ruleWinTitle: '1st place', ruleWinDesc: "When I finish first in a tournament, my parents join in with a $50 donation too.", ruleWinAmt: '$50 donated',
     trackerH2: 'The record so far',
     trackerNote: "Every birdie adds up here, updated in real time.",
     statPotLbl: '{year} donations', statLifetimeLbl: 'Total lifetime donated',
@@ -619,10 +611,9 @@ var LANG = {
     photoCap2: '从上小学前就开始的志愿服务记录',
     yearTimelineT: '逐年记录',
     rulesH2: '一个小鸟球，一份心意',
-    ruleBirdieTitle: '小鸟球', ruleBirdieDesc: '在一个洞打出比标准杆少一杆的成绩时，我会用捐赠来分享那一刻的喜悦。', ruleBirdieAmt: '$10',
+    ruleBirdieTitle: '小鸟球', ruleBirdieDesc: '在一个洞打出比标准杆少一杆的成绩时，我会用捐赠来分享那一刻的喜悦。', ruleBirdieAmt: '$5',
     ruleEagleTitle: '老鹰球以上', ruleEagleDesc: '在更特别的时刻，我会投入更多心意——捐出比小鸟球更多的金额。', ruleEagleAmt: '$20',
     ruleAceTitle: '一杆进洞', ruleAceDesc: '这是一生难得几次的时刻。打出一杆进洞时，我会承诺一份格外大的捐赠。', ruleAceAmt: '$100',
-    ruleWinTitle: '第一名', ruleWinDesc: '在比赛中获得第一名时，父母也会一起捐赠 $50。', ruleWinAmt: '捐赠 $50',
     trackerH2: '至今为止的记录',
     trackerNote: '每一个小鸟球都会实时累积记录在这里。',
     statPotLbl: '{year}年捐赠积累', statLifetimeLbl: '总累计捐赠',

@@ -202,7 +202,7 @@ input[type=date],input[type=text],input[type=number]{
     </div>
 
     <div class="step" data-k="birdie">
-      <div class="nm"><span data-i18n="birdie"></span><small>$10</small></div>
+      <div class="nm"><span data-i18n="birdie"></span><small>$5</small></div>
       <div class="ctl">
         <button type="button" class="sbtn" data-d="-1" data-i18n-aria="minus"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
         <output id="c-birdie">0</output>
@@ -298,7 +298,7 @@ input[type=date],input[type=text],input[type=number]{
 var PIN = '1234';
 var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
 var DEFAULT_PRIOR = 19;
-var RATE = { birdie: 10, eagle: 20, ace: 100, win: 50 };
+var RATE = { birdie: 5, eagle: 20, ace: 100, win: 0 };
 
 var LANG = {
   ko: {
@@ -307,7 +307,7 @@ var LANG = {
     sumLife: '총 누적 금액', sumPending: '추가 기부 합계',
     lblDate: '날짜', lblCourse: '코스', coursePh: 'OO 컨트리클럽',
     birdie: '버디', eagle: '이글', ace: '홀인원', plus: '하나 늘리기', minus: '하나 줄이기',
-    winLabel: '이번 대회 1위 · $50',
+    winLabel: '이번 대회 1위',
     lblPhoto: '스코어 사진 (선택)', uploadLabel: '탭해서 사진 올리기', removePhoto: '사진 지우기',
     lblAmt: '이번 적립 금액',
     roundNew: '라운드 기록하기', roundEdit: '기록 수정하기',
@@ -333,7 +333,7 @@ var LANG = {
     sumLife: 'Total raised', sumPending: 'Extra donations',
     lblDate: 'Date', lblCourse: 'Course', coursePh: 'Course name',
     birdie: 'Birdie', eagle: 'Eagle', ace: 'Hole-in-one', plus: 'Add one', minus: 'Remove one',
-    winLabel: 'Finished 1st this tournament · $50',
+    winLabel: 'Finished 1st this tournament',
     lblPhoto: 'Score photo (optional)', uploadLabel: 'Tap to add a photo', removePhoto: 'Remove photo',
     lblAmt: 'Amount raised this round',
     roundNew: 'Log a Round', roundEdit: 'Edit Record',
