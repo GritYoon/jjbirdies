@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fly, Birdie. — JJ Birdies</title>
+<meta name="description" content="Jiwan donates from his own allowance for every birdie. Follow the total as it grows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE4; --ink:#10261D; --muted:#3F5247;
+  --forest:#123B2B; --forest-soft:#BFD6C6; --green:#1E6B4B;
+  --mint:#DCE9DC; --coral:#E4572E; --coral-ink:#1a0a05;
+  --line:rgba(16,38,29,.14);
+  --ic-size:20px; --ic-stroke:1.75;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Inter','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+.serif{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-weight:700;}
+.wrap{max-width:430px;margin:0 auto;padding:20px 20px 40px;display:flex;flex-direction:column;gap:14px;min-height:100vh;}
+
+/* 아이콘: 화면 전체에서 크기·선 굵기 동일 */
+.ic{
+  width:var(--ic-size);height:var(--ic-size);flex-shrink:0;
+  fill:none;stroke:currentColor;stroke-width:var(--ic-stroke);
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+.top{position:relative;display:flex;justify-content:flex-end;}
+.langbtn{
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;
+  border-radius:99px;border:1.5px solid rgba(16,38,29,.22);background:#fff;color:var(--ink);
+  font-size:13px;font-weight:600;cursor:pointer;
+}
+.menu{
+  position:absolute;right:0;top:52px;z-index:10;width:200px;background:#fff;border-radius:14px;padding:6px;
+  box-shadow:0 10px 30px rgba(16,38,29,.18);border:1px solid rgba(16,38,29,.1);
+}
+.menu[hidden]{display:none;}
+.menu button{
+  display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 12px;
+  border:none;border-radius:10px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;text-align:left;
+}
+.menu button.on{background:var(--mint);}
+
+h1{font-size:44px;line-height:1.05;margin-top:10px;}
+
+.card-total{background:var(--forest);border-radius:20px;padding:26px 22px;margin-top:8px;cursor:pointer;}
+.card-total .lbl{font-size:13px;color:var(--forest-soft);margin-bottom:8px;}
+.card-total .num{font-size:56px;line-height:1;color:var(--bg);}
+.years{margin-top:14px;}
+.years[hidden]{display:none;}
+.years .row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(191,214,198,.25);font-size:14px;color:var(--forest-soft);}
+.years .row b{font-family:'Fraunces',serif;color:var(--bg);}
+.card-year{background:var(--mint);border-radius:20px;padding:22px;}
+.card-year .lbl{font-size:13px;color:var(--muted);margin-bottom:8px;}
+.card-year .num{font-size:44px;line-height:1;}
+.card-wins{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border-radius:20px;padding:20px 22px;border:1px solid var(--line);
+}
+.card-wins .lbl{font-size:13px;line-height:1.4;color:var(--muted);}
+.card-wins .val{display:flex;align-items:center;gap:8px;color:var(--coral);}
+.card-wins .num{font-size:34px;line-height:1;color:var(--ink);}
+
+.storybtn{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:6px;
+  border:none;border-radius:14px;background:var(--coral);color:var(--coral-ink);
+  font-size:14.5px;font-weight:600;cursor:pointer;
+}
+.story{background:#fff;border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);}
+.story[hidden]{display:none;}
+.story p{font-size:14.5px;line-height:1.85;color:var(--muted);}
+.story .quote{border-top:1px solid var(--line);padding-top:14px;font-size:16px;line-height:1.6;color:var(--green);font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-weight:600;}
+.story .rules{background:var(--mint);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;color:var(--ink);font-weight:500;}
+
+.spacer{flex-grow:1;}
+.foot{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:18px;}
+.err{text-align:center;font-size:12.5px;color:var(--muted);min-height:16px;}
+</style>
+</head>
+<body>
+
+<!-- Lucide 아이콘 스프라이트 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <div class="top">
+    <button class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+      <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+      <span id="langCode">EN</span>
+      <svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+    </button>
+    <div class="menu" id="langMenu" hidden></div>
+  </div>
+
+  <h1 class="serif">Fly,<br>Birdie.</h1>
+
+  <div class="card-total" id="totalCard">
+    <div class="lbl" id="lblTotal"></div>
+    <div class="num serif" id="numTotal">$0</div>
+    <div class="years" id="years" hidden></div>
+  </div>
+
+  <div class="card-year">
+    <div class="lbl" id="lblYear"></div>
+    <div class="num serif" id="numYear">$0</div>
+  </div>
+
+  <div class="card-wins">
+    <div class="lbl" id="lblWins"></div>
+    <div class="val">
+      <svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg>
+      <span class="num serif" id="numWins">15</span>
+    </div>
+  </div>
+
+  <button class="storybtn" id="storyBtn" aria-expanded="false" aria-controls="story">
+    <span id="storyLbl"></span>
+    <svg class="ic" aria-hidden="true"><use id="storyIc" href="#i-chevron-down"/></svg>
+  </button>
+
+  <div class="story" id="story" hidden>
+    <p id="p1"></p>
+    <p id="p2"></p>
+    <div class="quote" id="quote"></div>
+    <div class="rules" id="rules"></div>
+  </div>
+
+  <div class="err" id="err" role="status"></div>
+  <div class="spacer"></div>
+  <div class="foot">#JJBirdies &nbsp;#FlyBirdie</div>
+
+</div>
+
+<script>
+var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
+var PRIOR_WINS = 15;      // 프로젝트 시작 전 커리어 통산 우승 횟수
+var POLL_MS = 30000;      // 화면이 보이는 동안 30초마다 자동 갱신
+
+var COPY = {
+  en: { code:'EN', name:'English', total:'Total raised so far', year:'Raised this year', wins:'Career wins', open:'Read Jiwan’s story', close:'Close story',
+    p1:'I’ve been volunteering since 2018, before I even started elementary school. Making breakfast for people experiencing homelessness, planting trees, cleaning beaches, sitting with elders living with Alzheimer’s.',
+    p2:'Now I want to bring that heart into golf. Every time I make a birdie, I donate from my own allowance.',
+    quote:'“Until now, I helped the world with my parents’ support. Now, I want to try doing it on my own.”',
+    rules:'Birdie $10 · Eagle $20 · Hole-in-one $100 · Win +$50', err:'Could not load the latest numbers' },
+  ko: { code:'KO', name:'한국어', total:'총 누적 금액', year:'올해 누적 금액', wins:'그동안 누적 우승 횟수', open:'지완이의 이야기 보기', close:'이야기 접기',
+    p1:'저는 초등학교에 들어가기 전인 2018년부터 봉사를 해오고 있어요. 홈리스 분들을 위해 아침을 만들고, 나무를 심고, 해변을 청소하고, 알츠하이머를 앓는 어르신들 곁을 지켰어요.',
+    p2:'이제는 그 마음을 골프에 담고 싶어요. 버디를 할 때마다 제 용돈에서 기부합니다.',
+    quote:'“그동안 부모님 도움으로 세상을 도왔다면, 이제는 제 스스로 도와보고 싶어요.”',
+    rules:'버디 $10 · 이글 $20 · 홀인원 $100 · 우승 +$50', err:'최신 숫자를 불러오지 못했어요' },
+  ja: { code:'JA', name:'日本語', total:'これまでの累計金額', year:'今年の累計金額', wins:'これまでの優勝回数', open:'ジワンの物語を見る', close:'物語を閉じる',
+    p1:'小学校に入る前の2018年から、ボランティアを続けています。ホームレスの方々のために朝食を作り、木を植え、ビーチを掃除し、アルツハイマー病のお年寄りに寄り添ってきました。',
+    p2:'今度は、その気持ちをゴルフに込めたい。バーディーを取るたびに、自分のお小遣いから寄付します。',
+    quote:'「これまでは両親の助けで世界を助けてきました。これからは、自分の力でやってみたいです。」',
+    rules:'バーディー $10 · イーグル $20 · ホールインワン $100 · 優勝 +$50', err:'最新の数字を読み込めませんでした' },
+  zh: { code:'ZH', name:'中文', total:'累计金额', year:'今年累计金额', wins:'历年累计冠军次数', open:'查看 Jiwan 的故事', close:'收起故事',
+    p1:'我从2018年，也就是上小学之前，就开始做志愿服务了。为无家可归的人做早餐、植树、清理海滩、陪伴患有阿尔茨海默病的老人。',
+    p2:'现在，我想把这份心意带进高尔夫。每打出一个小鸟球，我就从自己的零花钱里捐出一笔钱。',
+    quote:'“如果说以前是靠父母的帮助去帮助这个世界，那么现在，我想靠自己试一试。”',
+    rules:'小鸟球 $10 · 老鹰球 $20 · 一杆进洞 $100 · 夺冠 +$50', err:'无法加载最新数字' },
+  th: { code:'TH', name:'ไทย', total:'ยอดสะสมทั้งหมด', year:'ยอดสะสมปีนี้', wins:'จำนวนครั้งที่ชนะสะสม', open:'อ่านเรื่องราวของจีวาน', close:'ปิดเรื่องราว',
+    p1:'ฉันทำงานอาสาสมัครมาตั้งแต่ปี 2018 ก่อนจะเข้าโรงเรียนประถมเสียอีก ทำอาหารเช้าให้ผู้ไร้บ้าน ปลูกต้นไม้ ทำความสะอาดชายหาด และอยู่เคียงข้างผู้สูงอายุที่เป็นอัลไซเมอร์',
+    p2:'ตอนนี้ฉันอยากนำน้ำใจนั้นมาใส่ในกอล์ฟ ทุกครั้งที่ทำเบอร์ดี้ ฉันจะบริจาคจากเงินค่าขนมของตัวเอง',
+    quote:'“ที่ผ่านมาฉันช่วยโลกด้วยการสนับสนุนของพ่อแม่ ตอนนี้ฉันอยากลองทำด้วยตัวเอง”',
+    rules:'เบอร์ดี้ $10 · อีเกิล $20 · โฮลอินวัน $100 · ชนะเลิศ +$50', err:'โหลดตัวเลขล่าสุดไม่ได้' },
+  es: { code:'ES', name:'Español', total:'Total acumulado', year:'Acumulado este año', wins:'Victorias en su carrera', open:'Leer la historia de Jiwan', close:'Cerrar historia',
+    p1:'Hago voluntariado desde 2018, antes de empezar la primaria. Preparaba desayunos para personas sin hogar, plantaba árboles, limpiaba playas y acompañaba a ancianos con Alzheimer.',
+    p2:'Ahora quiero llevar ese corazón al golf. Cada vez que hago un birdie, dono de mi propia mesada.',
+    quote:'“Hasta ahora ayudé al mundo con el apoyo de mis padres. Ahora quiero intentarlo por mi cuenta.”',
+    rules:'Birdie $10 · Eagle $20 · Hoyo en uno $100 · Victoria +$50', err:'No se pudieron cargar los números más recientes' }
+};
+var ORDER = ['en','ko','ja','zh','th','es'];
+
+var lang = 'en';
+try { var saved = localStorage.getItem('jj_lang'); if (saved && COPY[saved]) lang = saved; } catch(e){}
+
+var state = { rounds: [], extras: [], loaded: false, failed: false };
+var shown = { total: 0, year: 0 };
+var storyOpen = false;
+
+function $(id){ return document.getElementById(id); }
+function num(v){ var n = Number(v); return isFinite(n) ? n : 0; }
+function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function listOf(obj){
+  if (!obj || typeof obj !== 'object') return [];
+  return Object.keys(obj).map(function(k){ return obj[k]; }).filter(function(x){ return x && typeof x === 'object'; });
+}
+async function getJSON(path){
+  var r = await fetch(DB + path + '.json');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function countUp(el, from, to, duration){
+  if (el._raf) cancelAnimationFrame(el._raf);
+  if (from === to){ el.textContent = fmt(to); return; }
+  var start = performance.now();
+  function tick(now){
+    var p = Math.min((now - start) / duration, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    el._raf = p < 1 ? requestAnimationFrame(tick) : null;
+  }
+  el._raf = requestAnimationFrame(tick);
+}
+
+/* ---------- 언어 ---------- */
+function applyLang(){
+  var t = COPY[lang];
+  document.documentElement.lang = lang;
+  $('langCode').textContent = t.code;
+  $('lblTotal').textContent = t.total;
+  $('lblYear').textContent = t.year;
+  $('lblWins').textContent = t.wins;
+  $('p1').textContent = t.p1;
+  $('p2').textContent = t.p2;
+  $('quote').textContent = t.quote;
+  $('rules').textContent = t.rules;
+  $('storyLbl').textContent = storyOpen ? t.close : t.open;
+  $('err').textContent = state.failed ? t.err : '';
+  $('langMenu').innerHTML = ORDER.map(function(k){
+    return '<button type="button" data-lang="' + k + '"' + (k === lang ? ' class="on"' : '') + '>' +
+      '<span>' + esc(COPY[k].name) + '</span>' +
+      (k === lang ? '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>' : '') + '</button>';
+  }).join('');
+}
+function setMenu(open){
+  $('langMenu').hidden = !open;
+  $('langBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+$('langBtn').addEventListener('click', function(e){ e.stopPropagation(); setMenu($('langMenu').hidden); });
+$('langMenu').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  lang = b.getAttribute('data-lang');
+  try { localStorage.setItem('jj_lang', lang); } catch(err){}
+  applyLang();
+  setMenu(false);
+});
+document.addEventListener('click', function(){ setMenu(false); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+/* ---------- 스토리 ---------- */
+$('storyBtn').addEventListener('click', function(){
+  storyOpen = !storyOpen;
+  $('story').hidden = !storyOpen;
+  $('storyBtn').setAttribute('aria-expanded', storyOpen ? 'true' : 'false');
+  $('storyIc').setAttribute('href', storyOpen ? '#i-chevron-up' : '#i-chevron-down');
+  $('storyLbl').textContent = storyOpen ? COPY[lang].close : COPY[lang].open;
+});
+
+/* ---------- 숫자 ---------- */
+$('totalCard').addEventListener('click', function(){ $('years').hidden = !$('years').hidden; });
+
+function renderNumbers(){
+  var thisYear = String(new Date().getFullYear());
+  var total = 0, year = 0, byYear = {};
+  function add(item){
+    var a = num(item.amount);
+    var y = String(item.date || '').slice(0,4);
+    total += a;
+    if (y === thisYear) year += a;
+    if (/^\d{4}$/.test(y)) byYear[y] = (byYear[y] || 0) + a;
+  }
+  state.rounds.forEach(add);
+  state.extras.forEach(add);
+
+  countUp($('numTotal'), shown.total, total, 900);
+  countUp($('numYear'), shown.year, year, 900);
+  shown.total = total; shown.year = year;
+
+  var wins = state.rounds.filter(function(r){ return r.win; }).length;
+  $('numWins').textContent = PRIOR_WINS + wins;
+
+  var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
+  $('years').innerHTML = years.map(function(y){
+    return '<div class="row"><span>' + y + '</span><b>' + fmt(byYear[y]) + '</b></div>';
+  }).join('');
+}
+
+async function loadData(){
+  try {
+    var res = await Promise.all([getJSON('/rounds'), getJSON('/extras')]);
+    state.rounds = listOf(res[0]);
+    state.extras = listOf(res[1]);
+    state.loaded = true;
+    state.failed = false;
+    renderNumbers();
+  } catch(e){
+    console.error(e);
+    if (!state.loaded) state.failed = true;
+  }
+  $('err').textContent = state.failed ? COPY[lang].err : '';
+}
+
+/* 자동 갱신: 보이는 동안 30초마다, 다른 탭에서 돌아오면 즉시 */
+setInterval(function(){ if (!document.hidden) loadData(); }, POLL_MS);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) loadData(); });
+
+applyLang();
+$('numWins').textContent = PRIOR_WINS;
+loadData();
+</script>
+</body>
+</html>
