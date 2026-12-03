@@ -87,6 +87,15 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 .story .years div{font-size:12.5px;font-weight:600;color:var(--ink);text-align:center;margin-top:5px;}
 .story figure{margin:0;}
 
+.story .years button{background:none;border:none;padding:0;cursor:pointer;display:block;width:100%;text-align:inherit;font:inherit;color:inherit;}
+.pic-ov{position:fixed;inset:0;background:rgba(16,38,29,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:300;}
+.pic-ov[hidden]{display:none;}
+.pic-card{background:#fff;border-radius:20px;max-width:380px;width:100%;overflow:hidden;position:relative;}
+.pic-card img{width:100%;max-height:60vh;object-fit:cover;display:block;}
+.pic-card .cap{padding:16px 18px 20px;}
+.pic-card .cap b{display:block;font-family:'Fraunces',serif;font-size:20px;color:var(--green);margin-bottom:6px;}
+.pic-card .cap span{font-size:14.5px;line-height:1.6;color:var(--ink);}
+.pic-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .spacer{flex-grow:1;}
 .foot{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:18px;}
 .err{text-align:center;font-size:12.5px;color:var(--muted);min-height:16px;}
@@ -100,6 +109,7 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 24 24">
       <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/>
@@ -157,7 +167,7 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
       <img src="jj-golf-start.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
       <img src="jj-story-photo.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
     </div>
-    <div class="years"><figure><img src="jj-year-2018.jpg" alt="2018" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2018</div></figure><figure><img src="jj-year-2019.jpg" alt="2019" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2019</div></figure><figure><img src="jj-year-2020.jpg" alt="2020" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2020</div></figure><figure><img src="jj-year-2021.jpg" alt="2021" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2021</div></figure><figure><img src="jj-year-2022.jpg" alt="2022" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2022</div></figure><figure><img src="jj-year-2023.jpg" alt="2023" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2023</div></figure><figure><img src="jj-year-2024.jpg" alt="2024" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2024</div></figure><figure><img src="jj-year-2025.jpg" alt="2025" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2025</div></figure><figure><img src="jj-year-2026.jpg" alt="2026" loading="lazy" onerror="this.parentNode.style.display='none'"><div>2026</div></figure></div>
+    <div class="years"><figure><button type="button" data-i="0" data-y="2018"><img src="jj-year-2018.jpg" alt="2018" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2018</div></button></figure><figure><button type="button" data-i="1" data-y="2019"><img src="jj-year-2019.jpg" alt="2019" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2019</div></button></figure><figure><button type="button" data-i="2" data-y="2020"><img src="jj-year-2020.jpg" alt="2020" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2020</div></button></figure><figure><button type="button" data-i="3" data-y="2021"><img src="jj-year-2021.jpg" alt="2021" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2021</div></button></figure><figure><button type="button" data-i="4" data-y="2022"><img src="jj-year-2022.jpg" alt="2022" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2022</div></button></figure><figure><button type="button" data-i="5" data-y="2023"><img src="jj-year-2023.jpg" alt="2023" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2023</div></button></figure><figure><button type="button" data-i="6" data-y="2024"><img src="jj-year-2024.jpg" alt="2024" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2024</div></button></figure><figure><button type="button" data-i="7" data-y="2025"><img src="jj-year-2025.jpg" alt="2025" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2025</div></button></figure><figure><button type="button" data-i="8" data-y="2026"><img src="jj-year-2026.jpg" alt="2026" loading="lazy" onerror="this.closest('figure').style.display='none'"><div>2026</div></button></figure></div>
     <div class="rules" id="rules"></div>
   </div>
 
@@ -167,6 +177,13 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 
 </div>
 
+<div class="pic-ov" id="picOv" hidden role="dialog" aria-modal="true">
+  <div class="pic-card">
+    <button type="button" class="pic-x" id="picX"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="picImg" src="" alt="">
+    <div class="cap"><b id="picYear"></b><span id="picTxt"></span></div>
+  </div>
+</div>
 <script>
 var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
 var PRIOR_WINS = 15;      // 프로젝트 시작 전 커리어 통산 우승 횟수
@@ -292,6 +309,25 @@ $('langMenu').addEventListener('click', function(e){
 });
 document.addEventListener('click', function(){ setMenu(false); });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+
+/* ---------- 연도별 사진 설명 ---------- */
+var YDESC = {"en": ["Planting trees", "Making meals for people experiencing homelessness", "Tidying a garden with my brother Jiseok", "Cleaning up a riverside", "Receiving the President’s Volunteer Service Award", "Planting trees with my brother Jiseok", "Volunteering with the Alzheimer’s Association", "Cleaning up a park", "A volunteer awards ceremony"], "ko": ["나무 심기", "홈리스 분들을 위한 급식 봉사", "동생 지석이와 정원 정리", "강가 정화 활동", "대통령 봉사상 수상", "동생 지석이와 나무 심기", "알츠하이머 협회 봉사", "공원 청소", "봉사 시상식"], "ja": ["植樹", "ホームレスの方々のための食事づくり", "弟のジソクと庭の手入れ", "川辺の清掃活動", "大統領ボランティア賞を受賞", "弟のジソクと植樹", "アルツハイマー協会でのボランティア", "公園の清掃", "ボランティア表彰式"], "zh": ["植树", "为无家可归的人准备餐食", "和弟弟 Jiseok 一起整理花园", "河边清洁活动", "获得总统志愿服务奖", "和弟弟 Jiseok 一起植树", "阿尔茨海默病协会志愿服务", "公园清洁", "志愿服务颁奖典礼"], "th": ["ปลูกต้นไม้", "ทำอาหารให้ผู้ไร้บ้าน", "จัดสวนกับจีซอกน้องชาย", "ทำความสะอาดริมแม่น้ำ", "ได้รับรางวัลอาสาสมัครจากประธานาธิบดี", "ปลูกต้นไม้กับจีซอกน้องชาย", "อาสาสมัครกับสมาคมอัลไซเมอร์", "ทำความสะอาดสวนสาธารณะ", "พิธีมอบรางวัลอาสาสมัคร"], "es": ["Plantando árboles", "Preparando comidas para personas sin hogar", "Arreglando un jardín con mi hermano Jiseok", "Limpiando la orilla de un río", "Recibiendo el Premio Presidencial al Servicio Voluntario", "Plantando árboles con mi hermano Jiseok", "Voluntariado con la Asociación de Alzheimer", "Limpiando un parque", "Una ceremonia de premios al voluntariado"]};
+var YCLOSE = {"en": "Close", "ko": "닫기", "ja": "閉じる", "zh": "关闭", "th": "ปิด", "es": "Cerrar"};
+function openPic(i, y){
+  $('picImg').src = 'jj-year-' + y + '.jpg';
+  $('picYear').textContent = y;
+  $('picTxt').textContent = (YDESC[lang] || YDESC.en)[i];
+  $('picX').setAttribute('aria-label', YCLOSE[lang] || 'Close');
+  $('picOv').hidden = false;
+}
+function closePic(){ $('picOv').hidden = true; }
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.years button');
+  if (b) { openPic(+b.getAttribute('data-i'), b.getAttribute('data-y')); return; }
+  if (e.target === $('picOv') || e.target.closest('#picX')) closePic();
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePic(); });
 
 /* ---------- 스토리 ---------- */
 $('storyBtn').addEventListener('click', function(){

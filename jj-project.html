@@ -130,6 +130,15 @@ section{position:relative;}
 .hero-gallery-item .cap{font-size:11.5px;color:var(--ink-soft);margin-top:8px;text-align:center;line-height:1.5;}
 .avatar-slot{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;}
 
+.year-item{cursor:pointer;}
+.pic-ov{position:fixed;inset:0;background:rgba(15,31,44,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:300;}
+.pic-ov[hidden]{display:none;}
+.pic-card{background:#fff;border-radius:14px;max-width:380px;width:100%;overflow:hidden;position:relative;}
+.pic-card img{width:100%;max-height:60vh;object-fit:cover;display:block;}
+.pic-card .cap{padding:16px 18px 20px;}
+.pic-card .cap b{display:block;font-family:'Space Mono',monospace;font-size:18px;color:var(--teal);margin-bottom:6px;}
+.pic-card .cap span{font-size:14.5px;line-height:1.6;color:var(--ink);}
+.pic-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
 /* ============ 룰: 스코어카드 ============ */
 .rules{padding:110px 0;background:var(--bg-2);color:var(--ink);}
 .rules .section-head{text-align:center;max-width:600px;margin:0 auto 56px;}
@@ -272,6 +281,7 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
@@ -506,6 +516,13 @@ footer .foot-sub{font-size:12px;color:rgba(244,248,250,.6);}
   <div class="foot-sub">Jiwan &amp; Jiseok · Fly, Birdie.</div>
 </footer>
 
+<div class="pic-ov" id="picOv" hidden role="dialog" aria-modal="true">
+  <div class="pic-card">
+    <button type="button" class="pic-x" id="picX" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="picImg" src="" alt="">
+    <div class="cap"><b id="picYear"></b><span id="picTxt"></span></div>
+  </div>
+</div>
 <script>
 /* ============================================================
    편집 가이드 (안디님 확인용)
@@ -720,6 +737,25 @@ document.getElementById('statLifetimeBox').addEventListener('click', function(){
   var el = document.getElementById('yearBreakdown');
   el.style.display = el.style.display === 'none' ? 'block' : 'none';
 });
+
+
+/* 연도별 사진 누르면 설명 보기 */
+var YDESC = {"ko": ["나무 심기", "홈리스 분들을 위한 급식 봉사", "동생 지석이와 정원 정리", "강가 정화 활동", "대통령 봉사상 수상", "동생 지석이와 나무 심기", "알츠하이머 협회 봉사", "공원 청소", "봉사 시상식"], "en": ["Planting trees", "Making meals for people experiencing homelessness", "Tidying a garden with my brother Jiseok", "Cleaning up a riverside", "Receiving the President’s Volunteer Service Award", "Planting trees with my brother Jiseok", "Volunteering with the Alzheimer’s Association", "Cleaning up a park", "A volunteer awards ceremony"], "zh": ["植树", "为无家可归的人准备餐食", "和弟弟 Jiseok 一起整理花园", "河边清洁活动", "获得总统志愿服务奖", "和弟弟 Jiseok 一起植树", "阿尔茨海默病协会志愿服务", "公园清洁", "志愿服务颁奖典礼"]};
+function openPic(item){
+  var img = item.querySelector('img');
+  var i = Array.prototype.indexOf.call(document.querySelectorAll('.year-item'), item);
+  var lang = localStorage.getItem('jjp_lang') || 'en';
+  document.getElementById('picImg').src = img.getAttribute('src');
+  document.getElementById('picYear').textContent = item.querySelector('.year-label').textContent;
+  document.getElementById('picTxt').textContent = (YDESC[lang] || YDESC.en)[i];
+  document.getElementById('picOv').hidden = false;
+}
+document.addEventListener('click', function(e){
+  var it = e.target.closest('.year-item');
+  if (it) { openPic(it); return; }
+  if (e.target === document.getElementById('picOv') || e.target.closest('#picX')) document.getElementById('picOv').hidden = true;
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('picOv').hidden = true; });
 
 // 스크롤 리빌
 var reveals = document.querySelectorAll('.reveal');
