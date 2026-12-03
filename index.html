@@ -205,7 +205,8 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 </div>
 <script>
 var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
-var PRIOR_WINS = 15;      // 프로젝트 시작 전 커리어 통산 우승 횟수
+var PRIOR_WINS = 19;      // 기본값. 입력 페이지에서 바꾸면 그 값이 우선돼요
+var priorWins = PRIOR_WINS;
 var POLL_MS = 30000;      // 화면이 보이는 동안 30초마다 자동 갱신
 
 var COPY = {
@@ -393,7 +394,7 @@ function renderNumbers(){
   shown.total = total; shown.year = year;
 
   var wins = state.rounds.filter(function(r){ return r.win; }).length;
-  $('numWins').textContent = PRIOR_WINS + wins;
+  $('numWins').textContent = priorWins + wins;
 
   var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
   $('years').innerHTML = years.map(function(y){
@@ -403,7 +404,8 @@ function renderNumbers(){
 
 async function loadData(){
   try {
-    var res = await Promise.all([getJSON('/rounds'), getJSON('/extras')]);
+    var res = await Promise.all([getJSON('/rounds'), getJSON('/extras'), getJSON('/settings/priorWins')]);
+    if (typeof res[2] === 'number' && res[2] >= 0) priorWins = res[2];
     state.rounds = listOf(res[0]);
     state.extras = listOf(res[1]);
     state.loaded = true;
@@ -421,7 +423,7 @@ setInterval(function(){ if (!document.hidden) loadData(); }, POLL_MS);
 document.addEventListener('visibilitychange', function(){ if (!document.hidden) loadData(); });
 
 applyLang();
-$('numWins').textContent = PRIOR_WINS;
+$('numWins').textContent = priorWins;
 loadData();
 </script>
 </body>

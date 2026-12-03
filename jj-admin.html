@@ -276,6 +276,16 @@ input[type=date],input[type=text],input[type=number]{
     <div class="list" id="giftList" style="margin-bottom:0;"></div>
   </div>
 
+  <!-- 우승 횟수 -->
+  <div class="card" id="winsCard">
+    <div class="card-t" data-i18n="cardTitleWins"></div>
+    <p style="font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-bottom:12px;" data-i18n="winsHint"></p>
+    <label class="lbl" for="priorWins" data-i18n="lblPrior"></label>
+    <input type="number" id="priorWins" min="0" step="1" inputmode="numeric">
+    <button type="button" class="savebtn" id="savePrior" style="width:100%;margin-top:10px;"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="savePrior"></span></button>
+    <p class="msg" id="priorMsg" role="status"></p>
+  </div>
+
   <a class="viewlink" href="./"><span data-i18n="viewPublic"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 
 </div>
@@ -287,6 +297,7 @@ input[type=date],input[type=text],input[type=number]{
    ============================================================ */
 var PIN = '1234';
 var DB = 'https://jj-project-19847-default-rtdb.firebaseio.com';
+var DEFAULT_PRIOR = 19;
 var RATE = { birdie: 10, eagle: 20, ace: 100, win: 50 };
 
 var LANG = {
@@ -310,6 +321,7 @@ var LANG = {
     emptyRounds: '아직 입력한 기록이 없어요',
     showGift: '추가 기부 입력하기', cardTitleGift: '추가 기부 (다른 사람이 낸 기부)', giftHint: '입력하면 총 누적 금액과 그해 금액에 바로 더해져요.',
     lblGiftAmt: '금액 ($)', lblOrg: '누가 (선택)', orgPh: '예: 할머니',
+    cardTitleWins: '누적 우승 횟수', winsHint: '시합 기록을 쓰기 전까지 우승한 횟수예요. 메인 화면의 우승 횟수는 이 숫자에 시합 기록의 1위 횟수를 더해서 보여줘요.', lblPrior: '지금까지 우승 횟수 (기록 입력 전)', savePrior: '우승 횟수 저장하기', priorSaved: '저장됐어요. 메인 화면에 바로 반영돼요', errPrior: '0 이상의 숫자를 입력해주세요',
     saveGift: '추가 기부 저장하기', giftSaved: '저장됐어요. 총 누적 금액에 더해졌어요', errGift: '금액(0보다 큰 숫자)을 입력해주세요',
     recentGifts: '최근 추가 기부', emptyGifts: '아직 추가 기부가 없어요',
     giftDelConfirm: '한 번 더 누르면 삭제', viewPublic: '공개 화면 보기',
@@ -335,6 +347,7 @@ var LANG = {
     emptyRounds: 'No records yet',
     showGift: 'Add an extra donation', cardTitleGift: 'Extra donation (given by someone else)', giftHint: 'It is added to the total and to that year right away.',
     lblGiftAmt: 'Amount ($)', lblOrg: 'From (optional)', orgPh: 'e.g. Grandma',
+    cardTitleWins: 'Career wins', winsHint: 'Wins before you started logging rounds. The main screen shows this number plus the 1st-place rounds you log.', lblPrior: 'Wins so far (before logging rounds)', savePrior: 'Save wins', priorSaved: 'Saved. The main screen updates right away', errPrior: 'Enter a number, 0 or more',
     saveGift: 'Save extra donation', giftSaved: 'Saved. Added to the total', errGift: 'Enter an amount greater than 0',
     recentGifts: 'Recent extra donations', emptyGifts: 'No extra donations yet',
     giftDelConfirm: 'Tap again to delete', viewPublic: 'View public page',
@@ -538,7 +551,8 @@ function renderLists(){
 
 async function loadAll(){
   try {
-    var res = await Promise.all([api('GET', '/rounds'), api('GET', '/extras')]);
+    var res = await Promise.all([api('GET', '/rounds'), api('GET', '/extras'), api('GET', '/settings/priorWins')]);
+    if (document.activeElement !== $('priorWins')) $('priorWins').value = (typeof res[2] === 'number') ? res[2] : DEFAULT_PRIOR;
     cache.rounds = toList(res[0]);
     cache.extras = toList(res[1]);
     renderSummary();
@@ -587,6 +601,18 @@ async function deleteRound(){
     flash('roundMsg', t('deleted'), false);
     await loadAll();
   } catch(e){ flash('roundMsg', t('errSave') + e.message, true); }
+}
+
+async function savePrior(){
+  var n = parseInt($('priorWins').value, 10);
+  if (!(n >= 0)){ flash('priorMsg', t('errPrior'), true); return; }
+  var btn = $('savePrior');
+  btn.disabled = true;
+  try {
+    await api('PUT', '/settings/priorWins', n);
+    flash('priorMsg', t('priorSaved'), false);
+  } catch(e){ flash('priorMsg', t('errSave') + e.message, true); }
+  btn.disabled = false;
 }
 
 async function saveGift(){
@@ -645,6 +671,7 @@ function init(){
   $('cancelEdit').addEventListener('click', function(){ resetRoundForm(); $('roundMsg').textContent = ''; });
   $('delRound').addEventListener('click', deleteRound);
   $('saveGift').addEventListener('click', saveGift);
+  $('savePrior').addEventListener('click', savePrior);
   $('showGift').addEventListener('click', function(){
     var c = $('giftCard');
     c.style.display = c.style.display === 'none' ? 'block' : 'none';
