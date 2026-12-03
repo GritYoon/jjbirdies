@@ -108,6 +108,18 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
 .howtxt b{font-family:'Fraunces','Noto Sans KR','Noto Sans JP','Noto Sans SC','Noto Sans Thai',serif;font-size:16px;color:var(--green);}
 .howtxt small{font-size:12.5px;line-height:1.5;color:var(--muted);}
 .howbox .how{padding:0 14px 14px;}
+.card-year{cursor:pointer;}
+.card-year .lblrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);}
+.card-year .lblrow .lbl{margin-bottom:0;}
+.ylist{margin-top:14px;}
+.ylist[hidden]{display:none;}
+.ylist .yrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(16,38,29,.14);}
+.ylist .yl{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.ylist .yl b{font-size:14px;color:var(--ink);overflow-wrap:anywhere;}
+.ylist .yl small{font-size:12.5px;color:var(--muted);}
+.ylist .ya{font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:var(--green);white-space:nowrap;}
+.ylist .empty{font-size:13px;color:var(--muted);padding:10px 0;}
+.ylist .more{width:100%;margin-top:6px;padding:10px;border:none;border-radius:10px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;}
 .spacer{flex-grow:1;}
 .foot{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:18px;}
 .err{text-align:center;font-size:12.5px;color:var(--muted);min-height:16px;}
@@ -151,9 +163,10 @@ h1{font-size:44px;line-height:1.05;margin-top:10px;}
     <div class="years" id="years" hidden></div>
   </div>
 
-  <div class="card-year">
-    <div class="lbl" id="lblYear"></div>
+  <div class="card-year" id="yearCard" role="button" tabindex="0" aria-expanded="false" aria-controls="yearList">
+    <div class="lblrow"><div class="lbl" id="lblYear"></div><svg class="ic" aria-hidden="true"><use id="yearIc" href="#i-chevron-down"/></svg></div>
     <div class="num serif" id="numYear">$0</div>
+    <div class="ylist" id="yearList" hidden></div>
   </div>
 
   <div class="card-wins">
@@ -313,6 +326,7 @@ function applyLang(){
   }).join('');
   $('storyLbl').textContent = storyOpen ? t.close : t.open;
   $('err').textContent = state.failed ? t.err : '';
+  if (state.loaded) renderYearList();
   $('langMenu').innerHTML = ORDER.map(function(k){
     return '<button type="button" data-lang="' + k + '"' + (k === lang ? ' class="on"' : '') + '>' +
       '<span>' + esc(COPY[k].name) + '</span>' +
@@ -373,6 +387,57 @@ $('storyBtn').addEventListener('click', function(){
   $('storyLbl').textContent = storyOpen ? COPY[lang].close : COPY[lang].open;
 });
 
+
+/* ---------- 올해 시합 목록 ---------- */
+var YL = {
+  en:{b:'Birdie',e:'Eagle',a:'Hole-in-one',w:'Win',x:'Extra donation',none:'No rounds yet this year',more:'Show more'},
+  ko:{b:'버디',e:'이글',a:'홀인원',w:'우승',x:'추가 기부',none:'올해 기록이 아직 없어요',more:'더 보기'},
+  ja:{b:'バーディー',e:'イーグル',a:'ホールインワン',w:'優勝',x:'追加の寄付',none:'今年の記録はまだありません',more:'もっと見る'},
+  zh:{b:'小鸟球',e:'老鹰球',a:'一杆进洞',w:'夺冠',x:'额外捐赠',none:'今年还没有记录',more:'查看更多'},
+  th:{b:'เบอร์ดี้',e:'อีเกิล',a:'โฮลอินวัน',w:'ชนะเลิศ',x:'เงินบริจาคเพิ่มเติม',none:'ปีนี้ยังไม่มีบันทึก',more:'ดูเพิ่มเติม'},
+  es:{b:'Birdie',e:'Eagle',a:'Hoyo en uno',w:'Victoria',x:'Donación extra',none:'Aún no hay rondas este año',more:'Ver más'}
+};
+var yearShown = 5;
+function renderYearList(){
+  if (typeof state === 'undefined') return;
+  var thisYear = String(new Date().getFullYear());
+  var L = YL[lang] || YL.en;
+  var items = [];
+  state.rounds.forEach(function(r){
+    if (String(r.date || '').slice(0,4) !== thisYear) return;
+    var tags = [];
+    if (num(r.birdies) > 0) tags.push(L.b + ' ' + num(r.birdies));
+    if (num(r.eagles) > 0) tags.push(L.e + ' ' + num(r.eagles));
+    if (num(r.aces) > 0) tags.push(L.a + ' ' + num(r.aces));
+    if (r.win) tags.push(L.w);
+    items.push({d:String(r.date), t:r.course || '', s:tags.join(' · '), a:num(r.amount)});
+  });
+  state.extras.forEach(function(x){
+    if (String(x.date || '').slice(0,4) !== thisYear) return;
+    items.push({d:String(x.date), t:x.name || '', s:L.x, a:num(x.amount)});
+  });
+  items.sort(function(p,q){ return q.d.localeCompare(p.d); });
+  var rows = items.slice(0, yearShown).map(function(it){
+    var head = esc(it.d.slice(5).replace('-','/')) + (it.t ? ' · ' + esc(it.t) : '');
+    return '<div class="yrow"><div class="yl"><b>' + head + '</b><small>' + esc(it.s) + '</small></div><span class="ya">' + fmt(it.a) + '</span></div>';
+  }).join('');
+  if (!items.length) rows = '<div class="empty">' + esc(L.none) + '</div>';
+  if (items.length > yearShown) rows += '<button type="button" class="more" id="yearMore">' + esc(L.more) + '</button>';
+  $('yearList').innerHTML = rows;
+}
+function toggleYear(){
+  var open = $('yearList').hidden;
+  $('yearList').hidden = !open;
+  $('yearCard').setAttribute('aria-expanded', open ? 'true' : 'false');
+  $('yearIc').setAttribute('href', open ? '#i-chevron-up' : '#i-chevron-down');
+}
+$('yearCard').addEventListener('click', function(e){
+  if (e.target.closest('#yearMore')){ yearShown += 5; renderYearList(); return; }
+  if (e.target.closest('.ylist')) return;
+  toggleYear();
+});
+$('yearCard').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleYear(); } });
+
 /* ---------- 숫자 ---------- */
 $('totalCard').addEventListener('click', function(){ $('years').hidden = !$('years').hidden; });
 
@@ -396,6 +461,7 @@ function renderNumbers(){
   var wins = state.rounds.filter(function(r){ return r.win; }).length;
   $('numWins').textContent = priorWins + wins;
 
+  renderYearList();
   var years = Object.keys(byYear).sort(function(a,b){ return b.localeCompare(a); });
   $('years').innerHTML = years.map(function(y){
     return '<div class="row"><span>' + y + '</span><b>' + fmt(byYear[y]) + '</b></div>';
